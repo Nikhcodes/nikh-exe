@@ -612,8 +612,10 @@ body>footer{padding:20px 22px calc(30px + env(safe-area-inset-bottom));font-fami
  .hire-page h1{display:none}
  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.sheet::before{display:none}
  .sheet .btn{background:none;border:0;padding:0;color:#241b14;text-decoration:underline}
- .sheet-contact a[href^="mailto:"]::after{content:" (" attr(href) ")";font-weight:400}
+ .sheet-contact a[data-print]::after{content:": " attr(data-print);font-weight:400}
  .sw{break-inside:avoid}
+ .sheet h3{break-after:avoid}
+ .sheet-keep{break-inside:avoid}
 }
 /* STATUS: under the hood */
 .st-intro{max-width:60ch;margin-top:10px}
@@ -966,6 +968,17 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;font-family:var(--mon
 .studio-box .sc-mark{width:84px}
 .studio-box .sc-name{font-size:1.2rem}
 .sc-projects{margin:26px 0 6px}.sc-hire{margin:34px 0 0}.sc-contact{margin:28px 0 0}
+@media print{
+ /* studio card prints as a plain ink line: printers drop the black background */
+ .studio-card{break-inside:avoid;margin-top:22px!important}
+ .studio-card .sc-lead{color:#241b14}
+ .studio-card .sc-card{background:none!important;color:#241b14;box-shadow:none;transform:none;padding:12px 0 0;border-top:1px solid #241b14;border-radius:0;max-width:none;flex-direction:row!important;align-items:flex-start;gap:16px}
+ .studio-card .sc-mark{width:60px!important;color:#241b14}
+ .studio-card .sc-name,.studio-card .sc-tag,.studio-card .sc-blurb{color:#241b14}
+ .studio-card .sc-name{font-size:1.1rem}.studio-card .sc-blurb{font-size:.9rem}
+ .studio-card .sc-go{background:none;color:#241b14;padding:0;margin-top:6px;font-size:0}
+ .studio-card .sc-go::after{content:attr(data-print);font-size:.85rem;text-decoration:underline}
+}
 @container (max-width:460px){.sc-card{flex-direction:column;align-items:flex-start;gap:12px}.sc-mark{width:84px}}
 .studio-box .studio-card{container-type:normal}
 </style>
@@ -1181,11 +1194,11 @@ const pages={
  return `<div class="paper hire-page"><div class="wrap"><span class="tape">THE SHORT VERSION</span><h1>${esc(R.title)}</h1><p class="hire-intro">${esc(R.intro)}</p>
  <article class="sheet" aria-label="One-page summary">
   <div class="sheet-head"><div><h2>${esc(H.name)}</h2><p class="sheet-line">${esc(R.headline)}</p>${R.location?`<p class="sheet-loc">${esc(R.location)}</p>`:''}</div>
-  <div class="sheet-contact">${K.email?`<a class="btn" href="mailto:${esc(K.email)}">Email me</a>`:''}${links.map(([u,t])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+  <div class="sheet-contact">${K.email?`<a class="btn" href="mailto:${esc(K.email)}" data-print="${esc(K.email)}">Email me</a>`:''}${links.map(([u,t])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
   <div class="sheet-cols"><section><h3>What I bring</h3><ul class="sheet-list">${(R.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${R.lookingFor?`<h3>Looking for</h3><p>${esc(R.lookingFor)}</p>`:''}</section>
    <section>${top.length?`<h3>Stack I actually use</h3><p class="sheet-small">Counted from the projects below, not a wishlist.</p><ol class="tally">${top.map(([n,c])=>`<li><span>${esc(n)}</span><i style="--n:${c/most}" aria-hidden="true"></i><b>${c} of ${P.length}</b></li>`).join('')}</ol>`:''}
-   ${(A.facts||[]).length?`<h3>Quick facts</h3><dl class="sheet-facts">${(A.facts||[]).slice(0,5).map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}</section></div>
+   ${(A.facts||[]).length?`<div class="sheet-keep"><h3>Quick facts</h3><dl class="sheet-facts">${(A.facts||[]).slice(0,5).map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl></div>`:''}</section></div>
   ${P.length?`<section class="sheet-work"><h3>Selected work</h3>${P.map(p=>{const l=(p.links||[]).filter(x=>safeUrl(x.url));return `<div class="sw"><p class="sw-name"><b>${esc(p.name)}</b> <span>${esc(p.tagline)}</span></p><p>${esc(first(p.description))}</p><p class="sw-stack">${split(p.stack).map(esc).join(', ')}</p>${l.length?`<p class="sw-links">${l.map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</p>`:''}</div>`}).join('')}</section>`:''}
   ${R.note?`<p class="sheet-note">${esc(R.note)}</p>`:''}
  </article>
@@ -1250,7 +1263,7 @@ function studioCard(kind){const h=S('home'),u=safeUrl(h.studioUrl);if(!h.studioN
  const lead={projects:'Client work lives at my studio.',hire:'Need something built rather than someone hired?',contact:'Got a project instead of a job offer?'}[kind]||'';
  return `<aside class="studio-card sc-${kind}" aria-label="${esc(h.studioName)}">${lead?`<p class="sc-lead">${esc(lead)}</p>`:''}
  <div class="sc-card">${kaimanMark()}<div class="sc-body"><p class="sc-name">${esc(h.studioName)}</p>${h.studioTagline?`<p class="sc-tag">${esc(h.studioTagline)}</p>`:''}${h.studioBlurb?`<p class="sc-blurb">${esc(h.studioBlurb)}</p>`:''}
- ${u?`<a class="sc-go" href="${esc(u)}" target="_blank" rel="noopener">Visit the studio <span aria-hidden="true">↗</span></a>`:''}</div></div></aside>`}
+ ${u?`<a class="sc-go" href="${esc(u)}" data-print="${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}" target="_blank" rel="noopener">Visit the studio <span aria-hidden="true">↗</span></a>`:''}</div></div></aside>`}
 const stackParts=t=>String(t||'').split(/\s*[·•|,]\s*/).filter(Boolean);
 const STATUS={live:'Live',building:'In progress',done:'Finished',school:'School project',archived:'Archived'};
 const statusOf=p=>{const k=p.status||((p.links||[]).some(l=>/live|demo|app/i.test(l.label)&&safeUrl(l.url))?'live':'');return STATUS[k]?[k,STATUS[k]]:null};
