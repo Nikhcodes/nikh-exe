@@ -141,7 +141,7 @@ window.NIKH_DEFAULTS = {
     lede: 'By day I keep banking systems running. By night I build things that nobody asked for, usually with more care than the situation strictly requires.',
     paragraphs: [
       "I'm Nikhiel, but everyone calls me Nikh. I live in Suriname and work as an IT Operator at a fintech banking environment, which means I spend a lot of time making sure things work, and an even more suspicious amount of time wondering what happens when they stop working. I can't tell you the details, because banks get weird about that, but it has shaped how I think about software.",
-      "I'm also studying BSc IT / Software Engineering at UNASAT, heading toward backend work. Java, Spring Boot, PostgreSQL, authentication, security. I like the parts of an app that users never see and absolutely notice when they're wrong.",
+      "I'm also studying BSc IT / Software Engineering at UNASAT, heading toward a career as a software engineer, and the backend is where I'm happiest: Java, Spring Boot, PostgreSQL, authentication, security. I like the parts of an app that users never see and absolutely notice when they're wrong.",
       "I'm not a ten-year veteran, and I'm not going to pretend. I'm early in my career, learning properly, and building real things along the way. My rule: I don't collect frameworks. I'd rather understand one system all the way down than skim ten tutorials.",
       "Outside the screen, I'm the guy with music on, an anime half-watched and a horror movie queued up. Yes, those can all happen in the same evening. This site is the proof."
     ],
@@ -151,7 +151,7 @@ window.NIKH_DEFAULTS = {
     facts: [
       { label: 'Day job', value: 'IT Operator, fintech banking' },
       { label: 'School', value: 'BSc IT / Software Eng., UNASAT' },
-      { label: 'Heading toward', value: 'Backend engineering' },
+      { label: 'Heading toward', value: 'Software engineer' },
       { label: 'Base', value: 'Suriname' },
       { label: 'Soundtrack', value: 'Kompa, zouk, salsa, reggae, alt rock, opera, jazz' },
       { label: 'Screens', value: 'Bebop, GTO, Hunter x Hunter, Inuyasha, Dragon Ball Super' },
@@ -187,12 +187,12 @@ window.NIKH_DEFAULTS = {
   hire: {
     title: 'Hiring? Start here.',
     intro: "The rest of this site is the scenic route. This page is the five-minute version: what I do, what I've built, and how to reach me. It prints cleanly too.",
-    headline: 'Backend-minded software engineering student who already keeps banking systems running.',
+    headline: 'Software engineering student who already keeps banking systems running.',
     location: 'Paramaribo, Suriname',
-    lookingFor: 'Backend or full-stack roles and internships where I can work on real systems: APIs, databases, authentication, and the boring parts that have to be right.',
+    lookingFor: 'Software engineering roles and internships, full-stack or backend, where I can work on real systems: APIs, databases, authentication, and the boring parts that have to be right.',
     strengths: [
       'I work in production every day as an IT Operator in banking, so I know what breaks at 3 a.m. and why it matters.',
-      'Backend first: Java and Spring Boot, Node.js, PostgreSQL, authentication and access control.',
+      'Strongest on the backend: Java and Spring Boot, Node.js, PostgreSQL, authentication and access control.',
       'I finish things. Every project on this page is built, deployed, and documented.',
       "I'd rather understand one system all the way down than skim ten tutorials."
     ],

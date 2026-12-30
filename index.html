@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- meta -->
 <title>Nikhiel Lingard | NIKH.EXE</title>
-<meta name="description" content="IT Operator by day, builder by night. Backend projects, a notebook, an arcade and a turntable, hand-built in Suriname.">
+<meta name="description" content="IT Operator by day, software engineering student by night. Projects, a notebook, an arcade and a turntable, hand-built in Suriname.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="NIKH.EXE">
-<meta property="og:title" content="Nikhiel Lingard | NIKH.EXE"><meta property="og:description" content="IT Operator by day, builder by night. Backend projects, a notebook, an arcade and a turntable, hand-built in Suriname.">
+<meta property="og:title" content="Nikhiel Lingard | NIKH.EXE"><meta property="og:description" content="IT Operator by day, software engineering student by night. Projects, a notebook, an arcade and a turntable, hand-built in Suriname.">
 <meta property="og:url" content="https://nikh-exe.vercel.app/"><link rel="canonical" href="https://nikh-exe.vercel.app/">
 <meta property="og:image" content="https://nikh-exe.vercel.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -969,15 +969,11 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;font-family:var(--mon
 .studio-box .sc-name{font-size:1.2rem}
 .sc-projects{margin:26px 0 6px}.sc-hire{margin:34px 0 0}.sc-contact{margin:28px 0 0}
 @media print{
- /* studio card prints as a plain ink line: printers drop the black background */
+ /* PDFs are read on screen, so keep the real card (colors on), just flat and in one piece */
  .studio-card{break-inside:avoid;margin-top:22px!important}
  .studio-card .sc-lead{color:#241b14}
- .studio-card .sc-card{background:none!important;color:#241b14;box-shadow:none;transform:none;padding:12px 0 0;border-top:1px solid #241b14;border-radius:0;max-width:none;flex-direction:row!important;align-items:flex-start;gap:16px}
- .studio-card .sc-mark{width:60px!important;color:#241b14}
- .studio-card .sc-name,.studio-card .sc-tag,.studio-card .sc-blurb{color:#241b14}
- .studio-card .sc-name{font-size:1.1rem}.studio-card .sc-blurb{font-size:.9rem}
- .studio-card .sc-go{background:none;color:#241b14;padding:0;margin-top:6px;font-size:0}
- .studio-card .sc-go::after{content:attr(data-print);font-size:.85rem;text-decoration:underline}
+ .studio-card .sc-card{-webkit-print-color-adjust:exact;print-color-adjust:exact;transform:none;box-shadow:none}
+}
 }
 @container (max-width:460px){.sc-card{flex-direction:column;align-items:flex-start;gap:12px}.sc-mark{width:84px}}
 .studio-box .studio-card{container-type:normal}
