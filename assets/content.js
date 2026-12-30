@@ -32,6 +32,10 @@ window.NIKH_DEFAULTS = {
       { scene: 'coffee', caption: '2:15 a.m. Coffee number three.' },
       { scene: 'ship', caption: '4:02 a.m. It works. Nobody knows why.' }
     ],
+    studioName: 'Studio Kaiman',
+    studioTagline: 'Ideas deserve to exist.',
+    studioBlurb: 'My independent studio. We design and build websites, web apps, and apps for phones and computers.',
+    studioUrl: 'https://studiokaiman.vercel.app/',
     showCounter: true,
     photoDrop: 'sometimes',
     awayTitle: 'psst... come back',

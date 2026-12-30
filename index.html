@@ -612,8 +612,10 @@ body>footer{padding:20px 22px calc(30px + env(safe-area-inset-bottom));font-fami
  .hire-page h1{display:none}
  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.sheet::before{display:none}
  .sheet .btn{background:none;border:0;padding:0;color:#241b14;text-decoration:underline}
- .sheet-contact a[href^="mailto:"]::after{content:" (" attr(href) ")";font-weight:400}
+ .sheet-contact a[data-print]::after{content:": " attr(data-print);font-weight:400}
  .sw{break-inside:avoid}
+ .sheet h3{break-after:avoid}
+ .sheet-keep{break-inside:avoid}
 }
 /* STATUS: under the hood */
 .st-intro{max-width:60ch;margin-top:10px}
@@ -950,6 +952,35 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;font-family:var(--mon
  .record.slid .vinyl{transform:translateX(34%)}
 }
 @media(max-width:620px) and (prefers-reduced-motion:reduce){.deck-hint i{transition:none}}
+/* STUDIO KAIMAN business card (uses the studio's own logo) */
+.studio-card{margin:0;container-type:inline-size}
+.sc-lead{font-family:var(--mono);font-weight:700;font-size:.85rem;margin:0 0 12px}
+.paper .sc-lead{color:var(--burg)}
+.sc-card{display:flex;gap:20px;align-items:center;background:#121211;color:#f3ead6;border-radius:16px;padding:22px;box-shadow:5px 6px 0 rgba(0,0,0,.35);transform:rotate(-1.2deg);max-width:560px}
+.sc-mark{width:110px;flex:none;color:#fff}
+.sc-body{min-width:0}
+.sc-name{font-family:var(--disp);font-size:1.45rem;line-height:1;margin:0;color:#fff}
+.sc-tag{font-weight:700;margin:6px 0 0;color:#33e0c8}
+.sc-blurb{margin:8px 0 0;font-size:.95rem;line-height:1.5;color:#d9cfb8}
+.studio-card .sc-go{display:inline-block;margin-top:14px;font-family:var(--mono);font-weight:700;font-size:.85rem;color:#121211;background:#33e0c8;padding:8px 14px;text-decoration:none;border-radius:999px}
+.studio-card .sc-go:hover,.studio-card .sc-go:focus-visible{background:#fff;color:#121211;outline:2px solid #33e0c8;outline-offset:2px}
+.studio-box .sc-card{flex-direction:column;align-items:flex-start;gap:12px;transform:rotate(1deg);padding:18px}
+.studio-box .sc-mark{width:84px}
+.studio-box .sc-name{font-size:1.2rem}
+.sc-projects{margin:26px 0 6px}.sc-hire{margin:34px 0 0}.sc-contact{margin:28px 0 0}
+@media print{
+ /* studio card prints as a plain ink line: printers drop the black background */
+ .studio-card{break-inside:avoid;margin-top:22px!important}
+ .studio-card .sc-lead{color:#241b14}
+ .studio-card .sc-card{background:none!important;color:#241b14;box-shadow:none;transform:none;padding:12px 0 0;border-top:1px solid #241b14;border-radius:0;max-width:none;flex-direction:row!important;align-items:flex-start;gap:16px}
+ .studio-card .sc-mark{width:60px!important;color:#241b14}
+ .studio-card .sc-name,.studio-card .sc-tag,.studio-card .sc-blurb{color:#241b14}
+ .studio-card .sc-name{font-size:1.1rem}.studio-card .sc-blurb{font-size:.9rem}
+ .studio-card .sc-go{background:none;color:#241b14;padding:0;margin-top:6px;font-size:0}
+ .studio-card .sc-go::after{content:attr(data-print);font-size:.85rem;text-decoration:underline}
+}
+@container (max-width:460px){.sc-card{flex-direction:column;align-items:flex-start;gap:12px}.sc-mark{width:84px}}
+.studio-box .studio-card{container-type:normal}
 </style>
 </head>
 <body>
@@ -1075,6 +1106,7 @@ const pages={
  <p class="status" id="st">“${esc(status)}”</p>${h.lateNight&&lateNight()?`<p class="late">${esc(h.lateNight)}</p>`:''}</div>
  ${h.note?`<div class="box fridge-box"><h3>Note on the fridge</h3><p class="fridge">${esc(h.note)}</p></div>`:''}
  <div class="box"><h3>Currently into</h3><div class="stick">${(h.into||[]).map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>
+ ${S('home').studioName?`<div class="box studio-box"><h3>My studio</h3>${studioCard('home')}</div>`:''}
  <div class="box drawer" id="drawer" ${SITE.counts.surprise?'':'hidden'}><h3>The junk drawer</h3><div class="dr-out" id="dr-out" aria-live="polite"></div><button class="btn ghost" id="dr">Surprise me</button></div>
  ${h.showCounter?`<div class="box counter" id="counter" ${SITE.hits?'':'hidden'}><h3>Visitors</h3><p class="odo" id="odo" aria-label="${SITE.hits} visits">${odo(SITE.hits)}</p><p class="mono odo-note">since the last rebuild. Hi, you.</p></div>`:''}</aside>
  <section class="hero"><div class="hero-top"><div class="hero-text"><span class="tape" data-egg-target="welcome-tape">${esc(h.tape)}</span><h1>${esc(h.headline)}</h1><p class="big">${esc(h.blurb)}</p>
@@ -1088,6 +1120,7 @@ const pages={
  </section></div>`},
  projects(){const P=S('projects'),L=projList(),sub=subRoute();if(sub)return caseStudy(L,sub);
  return `<div class="paper"><div class="wrap"><span class="tape">THE WORKBENCH</span><h1>Things I've built</h1><p style="max-width:50ch;margin-top:10px">${esc(P.intro)}</p>
+ ${studioCard('projects')}
  ${L.map((p,i)=>{const pi=M(p.image),parts=stackParts(p.stack),links=(p.links||[]).filter(x=>safeUrl(x.url)),st=statusOf(p);
  return `<article class="pj"><div class="mat" style="--tilt:${[-1.6,1.2,-.7,1.8,-1.1][i%5]}deg"><div class="on-mat">${pi?`<div class="art photo">${img(pi)}</div>`:`<div class="art ${esc(p.art)}">${ART[p.art]||''}</div>`}</div>${st?`<span class="led-tag st-${st[0]}"><i aria-hidden="true"></i>${st[1]}</span>`:''}</div>
  <div class="pj-text"><span class="tape">${esc(p.tagline)}</span><h3>${esc(p.name)}</h3><p class="pj-desc">${esc(p.description)}</p>
@@ -1142,7 +1175,7 @@ const pages={
  ${opt(K.github,'GitHub',"Things I've built, broken, and fixed.")}${opt(K.linkedin,'LinkedIn','The professional side of the operation.')}${opt(K.site,'My website','In case you took a wrong turn getting here.')}${opt(K.resume,'Résumé','The one-page version of all this.')}
  </div>
  <p class="mono" style="font-size:.85rem">${esc(K.sign)}</p></div>
- <aside class="pager-wrap" aria-labelledby="pg-h"><h2 id="pg-h">Or page me</h2>
+ ${studioCard('contact')}<aside class="pager-wrap" aria-labelledby="pg-h"><h2 id="pg-h">Or page me</h2>
   <div class="pager" id="pager"><span class="pg-brand" aria-hidden="true">NIKH-COM 3000</span><span class="pg-clip" aria-hidden="true"></span>
    <div class="pg-lcd" role="status" aria-live="polite"><p class="pg-l1"><span id="pg-clock">--:--</span><span>SRT</span></p><p class="pg-l2" id="pg-msg">&nbsp;</p></div>
    <div class="pg-keys" aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -1161,14 +1194,15 @@ const pages={
  return `<div class="paper hire-page"><div class="wrap"><span class="tape">THE SHORT VERSION</span><h1>${esc(R.title)}</h1><p class="hire-intro">${esc(R.intro)}</p>
  <article class="sheet" aria-label="One-page summary">
   <div class="sheet-head"><div><h2>${esc(H.name)}</h2><p class="sheet-line">${esc(R.headline)}</p>${R.location?`<p class="sheet-loc">${esc(R.location)}</p>`:''}</div>
-  <div class="sheet-contact">${K.email?`<a class="btn" href="mailto:${esc(K.email)}">Email me</a>`:''}${links.map(([u,t])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+  <div class="sheet-contact">${K.email?`<a class="btn" href="mailto:${esc(K.email)}" data-print="${esc(K.email)}">Email me</a>`:''}${links.map(([u,t])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
   <div class="sheet-cols"><section><h3>What I bring</h3><ul class="sheet-list">${(R.strengths||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${R.lookingFor?`<h3>Looking for</h3><p>${esc(R.lookingFor)}</p>`:''}</section>
    <section>${top.length?`<h3>Stack I actually use</h3><p class="sheet-small">Counted from the projects below, not a wishlist.</p><ol class="tally">${top.map(([n,c])=>`<li><span>${esc(n)}</span><i style="--n:${c/most}" aria-hidden="true"></i><b>${c} of ${P.length}</b></li>`).join('')}</ol>`:''}
-   ${(A.facts||[]).length?`<h3>Quick facts</h3><dl class="sheet-facts">${(A.facts||[]).slice(0,5).map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}</section></div>
+   ${(A.facts||[]).length?`<div class="sheet-keep"><h3>Quick facts</h3><dl class="sheet-facts">${(A.facts||[]).slice(0,5).map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl></div>`:''}</section></div>
   ${P.length?`<section class="sheet-work"><h3>Selected work</h3>${P.map(p=>{const l=(p.links||[]).filter(x=>safeUrl(x.url));return `<div class="sw"><p class="sw-name"><b>${esc(p.name)}</b> <span>${esc(p.tagline)}</span></p><p>${esc(first(p.description))}</p><p class="sw-stack">${split(p.stack).map(esc).join(', ')}</p>${l.length?`<p class="sw-links">${l.map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</p>`:''}</div>`}).join('')}</section>`:''}
   ${R.note?`<p class="sheet-note">${esc(R.note)}</p>`:''}
  </article>
+ ${studioCard('hire')}
  <p class="hire-actions"><button class="btn" type="button" id="hire-print">Save as PDF</button><a href="/projects">See the projects in full</a><a href="/status">See how this site is built</a></p></div></div>`},
  status(){return `<div class="wrap status-page"><span class="tape">UNDER THE HOOD</span><h1>How this site runs</h1>
  <p class="st-intro">No framework, no page builder, no template. Every page, the admin panel behind it and the five games are hand-written. The checks below hit the real backend while you watch.</p>
@@ -1222,6 +1256,14 @@ addEventListener('hashchange',()=>{if(fromHash()){render();document.dispatchEven
 const route=()=>{const r=hashPath()[0];return r===''?'home':(pages[r]&&r!=='lost'?r:'lost')};
 const subRoute=()=>decodeURIComponent(hashPath().slice(1).join('/'));
 /* Journal entries with a stable link each (/journal/<slug>) and a reading time. */
+/* Nikh's studio as a business card (Home, Projects, Hire, Contact). Hidden when no name is set. */
+var scN=0;
+function kaimanMark(){const id='km'+(++scN);return `<svg class="sc-mark" viewBox="0 0 140 100" aria-hidden="true" focusable="false"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="100"><g fill="#fff"><circle cx="106" cy="33" r="31"/><circle cx="66" cy="40" r="24"/><path d="M137 33v49q0 15-15 15H30C17 97 10 91 9 80 1 76 0 63 6 57 4 45 11 38 20 38c8 0 13 5 14 13 8 2 14 1 22-3z"/></g><path d="M-3 73H16l6 10 6-10H42l6 10 6-10H68l6 10 6-10H100q13 0 17-11" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="66" cy="40" r="16"/><circle cx="106" cy="33" r="22"/><path d="M69 33l-7 7 7 7M101.5 23l10 10-10 10" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></mask><rect width="140" height="100" fill="currentColor" mask="url(#${id})"/></svg>`}
+function studioCard(kind){const h=S('home'),u=safeUrl(h.studioUrl);if(!h.studioName)return '';
+ const lead={projects:'Client work lives at my studio.',hire:'Need something built rather than someone hired?',contact:'Got a project instead of a job offer?'}[kind]||'';
+ return `<aside class="studio-card sc-${kind}" aria-label="${esc(h.studioName)}">${lead?`<p class="sc-lead">${esc(lead)}</p>`:''}
+ <div class="sc-card">${kaimanMark()}<div class="sc-body"><p class="sc-name">${esc(h.studioName)}</p>${h.studioTagline?`<p class="sc-tag">${esc(h.studioTagline)}</p>`:''}${h.studioBlurb?`<p class="sc-blurb">${esc(h.studioBlurb)}</p>`:''}
+ ${u?`<a class="sc-go" href="${esc(u)}" data-print="${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))}" target="_blank" rel="noopener">Visit the studio <span aria-hidden="true">↗</span></a>`:''}</div></div></aside>`}
 const stackParts=t=>String(t||'').split(/\s*[·•|,]\s*/).filter(Boolean);
 const STATUS={live:'Live',building:'In progress',done:'Finished',school:'School project',archived:'Archived'};
 const statusOf=p=>{const k=p.status||((p.links||[]).some(l=>/live|demo|app/i.test(l.label)&&safeUrl(l.url))?'live':'');return STATUS[k]?[k,STATUS[k]]:null};
