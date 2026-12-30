@@ -930,6 +930,10 @@
       F('strip', 'list', 'Comic strip panels', { sum: 'caption', help: 'Up to 4 panels starring your pixel guy. Pick a scene and write the caption.', of: [
         F('scene', 'select', 'Scene', { options: [['desk', 'At the desk'], ['bug', 'Found a bug'], ['coffee', 'Coffee run'], ['phones', 'Headphones on'], ['sleep', 'Asleep at the desk'], ['ship', 'It works!']] }),
         F('caption', 'text', 'Caption')] }),
+      F('studioName', 'text', 'Your studio: name', { help: 'Shown as a business card on Home, Projects, Hire and Contact. Leave the name empty to hide it everywhere.' }),
+      F('studioTagline', 'text', 'Your studio: tagline'),
+      F('studioBlurb', 'textarea', 'Your studio: one or two sentences'),
+      F('studioUrl', 'url', 'Your studio: website'),
       F('showCounter', 'bool', 'Show the visitor counter'),
       F('photoDrop', 'select', 'Photo drops', { options: [['off', 'Off'], ['rare', 'Rare (on some visits)'], ['sometimes', 'Once per visit'], ['often', 'A few per visit']],
         help: 'Now and then a random photo from the junk drawer slides into the corner of the page. Uses the image items in Junk drawer.' }),
