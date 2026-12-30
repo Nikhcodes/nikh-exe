@@ -16,7 +16,7 @@ window.NIKH_DEFAULTS = {
     nowListeningCover: null,
     tape: 'WELCOME, STRANGER',
     headline: "Hey, I'm Nikh.",
-    blurb: 'IT Operator by day, student and builder by night. Based in Suriname. Into music, anime, horror and backend systems.',
+    blurb: 'IT Operator by day, student and builder by night. Based in Suriname. Into music, anime, horror and building software that holds up.',
     into: ['Rock', 'Kompa', 'Zouk', 'Hunter x Hunter', 'Stardew Valley', 'Horror films', 'Football', 'Spring Boot', 'Cowboy Bebop'],
     updates: [
       { date: 'Oct 2026', text: 'Rebuilt this site as a real personal corner of the internet.' },
